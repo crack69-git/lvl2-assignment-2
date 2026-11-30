@@ -1,14 +1,15 @@
 import express, { type Application, type Request, type Response } from "express"
 import {Pool} from "pg"
 import { sendResponse } from "./utils/sendResponse";
+import { config } from "./config";
 const app:Application = express()
-const port = 5000
+const port = config.port
 app.use(express.json())
 app.use(express.text())
 app.use(express.urlencoded({extended:true}))
 
 const pool = new Pool({
-    connectionString: "postgresql://neondb_owner:npg_hlVJnWw7Zm5z@ep-young-base-bi38b05r.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=false&channel_binding=require"
+    connectionString: config.connection_string
 })
 
 const initDB = async()=>{
@@ -55,11 +56,10 @@ app.post("/api/v1/users",async(req:Request, res:Response)=>{
             success:false,
             message:error?.message,
             error:error
-            
         })
     }
 })
 
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
+app.listen(config.port, () => {
+  console.log(`Example app listening on port ${config.port}`)
 })

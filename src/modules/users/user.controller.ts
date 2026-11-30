@@ -1,5 +1,4 @@
 import type { Request, Response } from "express";
-import { pool } from "../../db";
 import { sendResponse } from "../../utils/sendResponse";
 import { userService } from "./user.service";
 

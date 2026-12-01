@@ -1,10 +1,8 @@
 import bcrypt from "bcryptjs";
 import { pool } from "../../db";
-import { userController } from "../users/user.controller";
-import { JsonWebTokenError } from "jsonwebtoken";
-import { initDB } from '../../db/index';
 import jwt from "jsonwebtoken"
 import { config } from "../../config";
+import type { Iuser } from "./auth.interface";
 const loginUserIntoBD = async(payload:{email:string;password:string})=>{
     const {email,password}=payload;
     const user = await pool.query(
@@ -30,6 +28,22 @@ const loginUserIntoBD = async(payload:{email:string;password:string})=>{
     delete user.rows[0].password;
     return {accessToken,user:user.rows[0]};
 }
+
+const SignUpUserIntoBD = async(payload:Iuser)=>{
+    const {name,email,password}=payload;
+    const hashPassword = await bcrypt.hash(password,10);
+
+        const result = await pool.query(
+            `
+            INSERT INTO users(name,email,password)
+            values($1,$2,$3) RETURNING *
+            `,[name,email,hashPassword]
+        )
+        delete result.rows[0].password;
+        return result;
+}
+
+
 export const authService = {
-    loginUserIntoBD
+    loginUserIntoBD,SignUpUserIntoBD
 }

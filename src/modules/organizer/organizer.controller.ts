@@ -57,8 +57,29 @@ const updateEvent = async(req:Request,res:Response)=>{
         })
     }
 }
+const deleteEvent = async(req:Request,res:Response)=>{
+    try{
+        const result = await organizerService.deleteEventFromDB(req.params,req.body);
+        sendResponse(res,{
+            statusCode: 200,
+            success:true,
+            message:"Events Deleted successfully",
+            data:result.rows[0]
+        })
+    }catch(error:any){
+        sendResponse(res,{
+            statusCode: 500,
+            success:false,
+            message:error?.message,
+            error:error
+        })
+    }
+}
+
+
 export const organizerController = {
     createEvent,
     getAllEvent,
-    updateEvent
+    updateEvent,
+    deleteEvent
 }

@@ -20,6 +20,45 @@ const createEvent = async(req:Request,res:Response)=>{
         })
     }
 }
+const getAllEvent = async(req:Request,res:Response)=>{
+    try{
+        const result = await organizerService.getAllEventFromDB()
+        sendResponse(res,{
+            statusCode: 200,
+            success:true,
+            message:"Events fetched successfully",
+            data:result.rows
+        })
+    }catch(error:any){
+        sendResponse(res,{
+            statusCode: 500,
+            success:false,
+            message:error?.message,
+            error:error
+        })
+    }
+}
+
+const updateEvent = async(req:Request,res:Response)=>{
+    try{
+        const result = await organizerService.updateEventIntoDB(req.params,req.body);
+        sendResponse(res,{
+            statusCode: 200,
+            success:true,
+            message:"Events updated successfully",
+            data:result.rows[0]
+        })
+    }catch(error:any){
+        sendResponse(res,{
+            statusCode: 500,
+            success:false,
+            message:error?.message,
+            error:error
+        })
+    }
+}
 export const organizerController = {
-    createEvent
+    createEvent,
+    getAllEvent,
+    updateEvent
 }

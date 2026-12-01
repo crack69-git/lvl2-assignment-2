@@ -30,6 +30,7 @@ const loginUserIntoBD = async(payload:{email:string;password:string})=>{
 }
 
 const SignUpUserIntoBD = async(payload:Iuser)=>{
+    console.log(payload)
     const {name,email,password}=payload;
     const hashPassword = await bcrypt.hash(password,10);
 
@@ -39,6 +40,7 @@ const SignUpUserIntoBD = async(payload:Iuser)=>{
             values($1,$2,$3) RETURNING *
             `,[name,email,hashPassword]
         )
+    
         delete result.rows[0].password;
         return result;
 }

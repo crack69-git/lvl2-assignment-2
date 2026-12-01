@@ -40,5 +40,6 @@ const SignUpUser = async (req:Request,res:Response)=>{
     }
 }
 export const authController = {
-    loginUser
+    loginUser,
+    SignUpUser
 }

@@ -3,11 +3,14 @@ import express, { type Application, type Request, type Response } from "express"
 import { config } from "./config";
 import { userRoute } from "./modules/users/user.route";
 import { authRoute } from "./modules/auth/auth.route";
+import fs from "fs"
+import { logger } from "./middleware/logger";
 const app:Application = express()
 const port = config.port
 app.use(express.json())
 app.use(express.text())
 app.use(express.urlencoded({extended:true}))
+app.use(logger);
 
 // main
 app.use("/api/v1/users",userRoute)

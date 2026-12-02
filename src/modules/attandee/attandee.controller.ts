@@ -21,8 +21,28 @@ const postBooking = async(req:Request,res:Response)=>{
         })
     }
 }
+const cencelBooking = async(req:Request,res:Response)=>{
+    try{
+        
+        const result= await attandeeService.cencelBookingFromDB(req.params)
+        sendResponse(res,{
+            statusCode: 200,
+            success:true,
+            message:"Bokking Cencelled",
+            data:result.rows[0]
+        })
+    }catch(error:any){
+        sendResponse(res,{
+            statusCode: 500,
+            success:false,
+            message:error?.message,
+            error:error
+        })
+    }
+}
 
 export const attandeeController = {
     postBooking,
+    cencelBooking
 
 }

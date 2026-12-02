@@ -12,6 +12,17 @@ const bookingPostIntoDB = async(payload:any)=>{
     )
     return result;
 }
+const cencelBookingFromDB = async(params:any)=>{
+    const {id} = params;
+    const log = "cancelled"
+    const result = await pool.query(`
+        UPDATE bookings
+        SET status=$1
+        WHERE id=$2
+        `,[log,id])
+    return result;
+}
 export const attandeeService = {
     bookingPostIntoDB,
+    cencelBookingFromDB
 }

@@ -6,4 +6,4 @@ router.post("/",organizerController.createEvent)
 router.get("/",organizerController.getAllEvent)
 router.put("/:id",organizerController.updateEvent)
 router.delete("/:id",organizerController.deleteEvent)
-export const OrganizerRoute = router;
+export const organizerRoute = router;

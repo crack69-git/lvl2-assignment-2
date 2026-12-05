@@ -1,4 +1,3 @@
-import type { Request, Response } from "express";
 import { pool } from "../../db";
 
 const bookingPostIntoDB = async(payload:any)=>{

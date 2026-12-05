@@ -38,6 +38,24 @@ const getAllEvent = async(req:Request,res:Response)=>{
         })
     }
 }
+const getSingleEvent = async(req:Request,res:Response)=>{
+    try{
+        const result = await organizerService.getSingleEventFromDB(req.params)
+        sendResponse(res,{
+            statusCode: 200,
+            success:true,
+            message:"Events fetched successfully",
+            data:result.rows
+        })
+    }catch(error:any){
+        sendResponse(res,{
+            statusCode: 500,
+            success:false,
+            message:error?.message,
+            error:error
+        })
+    }
+}
 
 const updateEvent = async(req:Request,res:Response)=>{
     try{
@@ -80,6 +98,7 @@ const deleteEvent = async(req:Request,res:Response)=>{
 export const organizerController = {
     createEvent,
     getAllEvent,
+    getSingleEvent,
     updateEvent,
     deleteEvent
 }

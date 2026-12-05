@@ -21,6 +21,17 @@ const getAllEventFromDB = async()=>{
     )
     return result
 }
+const getSingleEventFromDB = async(params:any)=>{
+    const {id}=params;
+
+    const result = await pool.query(
+        `
+        SELECT * FROM events
+        WHERE id=$1
+        `,[id]
+    )
+    return result
+}
 
 const updateEventIntoDB = async(params:any,payload:any)=>{
     const {id} = await params;
@@ -57,6 +68,7 @@ const deleteEventFromDB = async(params:any,payload:any)=>{
 export const organizerService={
     createEventIntoDB,
     getAllEventFromDB,
+    getSingleEventFromDB,
     updateEventIntoDB,
     deleteEventFromDB
 }

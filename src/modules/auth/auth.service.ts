@@ -21,6 +21,7 @@ const loginUserIntoBD = async(payload:{email:string;password:string})=>{
         id: user.rows[0].initDB,
         name: user.rows[0].name,
         email: user.rows[0].email,
+        role: user.rows[0].role
     }
     const accessToken = jwt.sign(jwtPayload,config.jwt_secret,{
         expiresIn:"1d"
@@ -31,14 +32,14 @@ const loginUserIntoBD = async(payload:{email:string;password:string})=>{
 
 const SignUpUserIntoBD = async(payload:Iuser)=>{
     console.log(payload)
-    const {name,email,password}=payload;
+    const {name,email,password,role}=payload;
     const hashPassword = await bcrypt.hash(password,10);
 
         const result = await pool.query(
             `
-            INSERT INTO users(name,email,password)
-            values($1,$2,$3) RETURNING *
-            `,[name,email,hashPassword]
+            INSERT INTO users(name,email,password,role)
+            values($1,$2,$3,COALESCE($4,'attandee')) RETURNING *
+            `,[name,email,hashPassword,role]
         )
     
         delete result.rows[0].password;

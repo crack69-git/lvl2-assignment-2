@@ -1,8 +1,10 @@
 import { Router } from "express";
 import { attandeeController } from "./attandee.controller";
+import { Users } from "../../types/index.type";
+import { auth } from "../../middleware/auth";
 
 const router = Router();
-router.post("/",attandeeController.postBooking)
-router.put("/:id",attandeeController.cencelBooking)
+router.post("/",auth(Users.organizer,Users.attandee),attandeeController.postBooking)
+router.put("/:id",auth(Users.attandee),attandeeController.cencelBooking)
 
 export const attandeeRoute=router;

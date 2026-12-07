@@ -33,6 +33,16 @@ const loginUserIntoBD = async(payload:{email:string;password:string})=>{
 const SignUpUserIntoBD = async(payload:Iuser)=>{
     console.log(payload)
     const {name,email,password,role}=payload;
+    const existingUser = await pool.query(
+        `SELECT id FROM users WHERE email = $1`,[email]
+    );
+
+    if (existingUser.rowCount) {
+        throw {
+            statusCode: 409,
+            message: "Email already exists",
+        };
+    }
     const hashPassword = await bcrypt.hash(password,10);
 
         const result = await pool.query(
@@ -41,7 +51,7 @@ const SignUpUserIntoBD = async(payload:Iuser)=>{
             values($1,$2,$3,COALESCE($4,'attandee')) RETURNING *
             `,[name,email,hashPassword,role]
         )
-    
+        
         delete result.rows[0].password;
         return result;
 }

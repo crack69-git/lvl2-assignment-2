@@ -32,7 +32,7 @@ const SignUpUser = async (req:Request,res:Response)=>{
         })
     }catch(error:any){
         sendResponse(res,{
-            statusCode: 500,
+            statusCode: error.statusCode || 500,
             success:false,
             message:error?.message,
             error:error

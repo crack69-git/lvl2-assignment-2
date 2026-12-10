@@ -17,7 +17,8 @@ const createEventIntoDB = async(payload:IEvents)=>{
 const getAllEventFromDB = async()=>{
     const result = await pool.query(
         `
-        SELECT * FROM events;
+        SELECT * FROM events
+        ORDER BY created_at DESC
         `
     )
 
@@ -28,14 +29,21 @@ const getSingleEventFromDB = async(params:any)=>{
 
     const result = await pool.query(
         `
-        SELECT * FROM events
-        WHERE id=$1
+        SELECT e.*,
+               json_build_object(
+                   'id', u.id,
+                   'name', u.name,
+                   'email', u.email
+               ) AS organizer
+        FROM events e
+        LEFT JOIN users u ON u.id = e.organizer_id
+        WHERE e.id=$1
         `,[id]
     )
-    return result
+    return result;
 }
 
-const updateEventIntoDB = async(params:EventParams,payload:UpdateEventPayload)=>{
+const updateEventIntoDB = async(params:any,payload:UpdateEventPayload)=>{
     const {id} = await params;
     const {title,description,category,date,location,total_seats,available_seats,price}=payload;
     const result = await pool.query(
@@ -56,8 +64,20 @@ const updateEventIntoDB = async(params:EventParams,payload:UpdateEventPayload)=>
     )
     return result;
 }
-const deleteEventFromDB = async(params:Iid)=>{
+const deleteEventFromDB = async(params:any,user:any)=>{
     const {id} = await params;
+    const userCheck = await pool.query(`
+        SELECT organizer_id FROM events
+        WHERE id=$1
+        `,[id])
+    if(userCheck.rows[0].organizer_id!==user.id){
+
+        throw {
+            statusCode: 400,
+            message: "Validation failure",
+        };
+    }
+    
     const check = await pool.query(`
         SELECT 1 FROM bookings
          WHERE event_id = $1 AND status = $2

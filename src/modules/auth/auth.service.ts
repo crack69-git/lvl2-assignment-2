@@ -34,7 +34,7 @@ const SignUpUserIntoBD = async(payload:Iuser)=>{
     console.log(payload)
     const {name,email,password,role}=payload;
     const existingUser = await pool.query(
-        `SELECT id FROM users WHERE email = $1`,[email]
+        `SELECT * FROM users WHERE email = $1`,[email]
     );
 
     if (existingUser.rowCount) {

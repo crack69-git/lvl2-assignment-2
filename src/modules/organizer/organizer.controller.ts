@@ -26,12 +26,12 @@ const getAllEvent = async(req:Request,res:Response)=>{
         sendResponse(res,{
             statusCode: 200,
             success:true,
-            message:"Events fetched successfully",
+            message:"Events retrieved successfully",
             data:result.rows
         })
     }catch(error:any){
         sendResponse(res,{
-            statusCode: 500,
+            statusCode: error.statusCode|500,
             success:false,
             message:error?.message,
             error:error
@@ -44,12 +44,12 @@ const getSingleEvent = async(req:Request,res:Response)=>{
         sendResponse(res,{
             statusCode: 200,
             success:true,
-            message:"Events fetched successfully",
+            message:"Event retrieved successfully",
             data:result.rows
         })
     }catch(error:any){
         sendResponse(res,{
-            statusCode: 500,
+            statusCode: error.statusCode|500,
             success:false,
             message:error?.message,
             error:error
@@ -68,7 +68,7 @@ const updateEvent = async(req:Request,res:Response)=>{
         })
     }catch(error:any){
         sendResponse(res,{
-            statusCode: 500,
+            statusCode: error.statusCode|500,
             success:false,
             message:error?.message,
             error:error
@@ -77,16 +77,16 @@ const updateEvent = async(req:Request,res:Response)=>{
 }
 const deleteEvent = async(req:Request,res:Response)=>{
     try{
-        const result = await organizerService.deleteEventFromDB(req.params);
+        const result = await organizerService.deleteEventFromDB(req.params,req.user);
         sendResponse(res,{
             statusCode: 200,
             success:true,
-            message:"Events Deleted successfully",
+            message:"Event deleted successfully",
             data:result.rows[0]
         })
     }catch(error:any){
         sendResponse(res,{
-            statusCode: 500,
+            statusCode: error.statusCode|500,
             success:false,
             message:error?.message,
             error:error

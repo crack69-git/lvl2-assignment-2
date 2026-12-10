@@ -9,12 +9,12 @@ const loginUser = async (req:Request,res:Response)=>{
         sendResponse(res,{
             statusCode: 200,
             success:true,
-            message:"User loggin in successfully.",
+            message:"Login successful",
             data:result
         })
     }catch(error:any){
         sendResponse(res,{
-            statusCode: 404,
+            statusCode: error.statusCode || 500,
             success:false,
             message:error?.message,
             error:error
@@ -27,7 +27,7 @@ const SignUpUser = async (req:Request,res:Response)=>{
         sendResponse(res,{
             statusCode: 201,
             success:true,
-            message:"User Created Successfully",
+            message:"User registered successfully",
             data:result.rows[0]
         })
     }catch(error:any){

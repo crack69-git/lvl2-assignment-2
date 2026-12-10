@@ -1,6 +1,6 @@
 import { pool } from "../../db";
 import type { EventParams, UpdateEventPayload } from "../../types/index.type";
-import type { IEvents } from "./organizer.interface";
+import type { IEvents, Iid } from "./organizer.interface";
 
 const createEventIntoDB = async(payload:IEvents)=>{
     const {title,description,category,date,location,total_seats,available_seats,price,organizer_id} = payload;
@@ -56,14 +56,28 @@ const updateEventIntoDB = async(params:EventParams,payload:UpdateEventPayload)=>
     )
     return result;
 }
-const deleteEventFromDB = async(params:EventParams)=>{
+const deleteEventFromDB = async(params:Iid)=>{
     const {id} = await params;
+    const check = await pool.query(`
+        SELECT 1 FROM bookings
+         WHERE event_id = $1 AND status = $2
+         LIMIT 1
+        `,[id, "confirmed"])
+    if (check.rows.length > 0) {
+        throw {
+            statusCode: 409,
+            message: "Cannot delete an event with confirmed bookings",
+        };
+    }
     const result = await pool.query(
         `
         DELETE FROM events
         WHERE id=$1 RETURNING *
         `,[id]
     )
+    if (result.rows.length === 0) {
+        throw { statusCode: 404, message: "Event not found" };
+    }
     
     return result;
 }

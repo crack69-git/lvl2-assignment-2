@@ -43,7 +43,7 @@ const bookingPostIntoDB = async(payload:any,user:any)=>{
     const result = await pool.query(
         `
         INSERT INTO bookings(event_id,attandee_id,tickets_booked,total_price,status)
-        VALUES ($1,$2,$3,$4,$5)
+        VALUES ($1,$2,$3,$4,$5) RETURNING *
         `,[event_id,attandee_id,tickets_booked,total_price,status]
     )
     return result;
@@ -62,6 +62,7 @@ const getBookingFromDB = async()=>{
             b.created_at
         FROM bookings b
         JOIN events e ON e.id = b.event_id
+        ORDER BY price b.created_at DESC;
     `);
 
     const data = result.rows.map((booking) => ({

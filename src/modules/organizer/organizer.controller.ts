@@ -77,7 +77,7 @@ const updateEvent = async(req:Request,res:Response)=>{
 }
 const deleteEvent = async(req:Request,res:Response)=>{
     try{
-        const result = await organizerService.deleteEventFromDB(req.params,req.body);
+        const result = await organizerService.deleteEventFromDB(req.params);
         sendResponse(res,{
             statusCode: 200,
             success:true,

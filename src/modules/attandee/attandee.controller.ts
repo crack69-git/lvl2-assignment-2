@@ -10,7 +10,7 @@ const postBooking = async(req:Request,res:Response)=>{
         sendResponse(res,{
             statusCode: 200,
             success:true,
-            message:"Bokking successfully",
+            message:"BTickets booked successfully",
             data:result.rows[0]
         })
     }catch(error:any){

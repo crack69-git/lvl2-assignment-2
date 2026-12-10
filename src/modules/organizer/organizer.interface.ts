@@ -9,3 +9,6 @@ export interface IEvents{
     price:number
     organizer_id:number|string
 }
+export interface Iid{
+    id:string
+}

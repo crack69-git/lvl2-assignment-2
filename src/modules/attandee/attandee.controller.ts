@@ -5,7 +5,7 @@ import { attandeeService } from "./attandee.service";
 const postBooking = async(req:Request,res:Response)=>{
     try{
         
-        const result= await attandeeService.bookingPostIntoDB(req.body)
+        const result= await attandeeService.bookingPostIntoDB(req.body,req.user)
         sendResponse(res,{
             statusCode: 200,
             success:true,

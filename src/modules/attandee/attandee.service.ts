@@ -1,17 +1,45 @@
 import { pool } from "../../db";
+import type { EventParams } from "../../types/index.type";
 
-const bookingPostIntoDB = async(payload:any)=>{
+const bookingPostIntoDB = async(payload:any,user:any)=>{
 
-    const {event_id,attandee_id,tickets_booked,total_price,status} = payload;
-    const eventResult = await pool.query(`
-            SELECT organizer_id FROM events
-        WHERE id=$1
-        
-        `,[event_id])
     
-    if (eventResult.rows[0].organizer_id === attandee_id) {
-        throw new Error("Cannot book your own event");
+
+    const {event_id,tickets_booked} = payload;
+    console.log(user.name,user.id);
+    
+    const availableSeat = await pool.query(
+        `
+        SELECT available_seats,price,organizer_id FROM events
+        WHERE id=$1
+        `,[event_id]
+    )
+    
+    if(availableSeat.rows[0].organizer_id===user.id&&user.role==="organizer"){
+        throw {
+            statusCode: 403,
+            message: "Cannot book own event",
+        };
     }
+    if(availableSeat.rows[0].available_seats < tickets_booked){
+        throw {
+            statusCode: 400,
+            message: "Insufficient available seats for this event",
+        };
+    }
+    const remaining_seats = availableSeat.rows[0].available_seats - tickets_booked
+    const total_price = tickets_booked*availableSeat.rows[0].price
+    // console.log(remaining_seats,total_price)
+    const eventUpdate = await pool.query(
+        `
+        UPDATE events
+        SET available_seats = $1
+        WHERE id = $2
+        `,[remaining_seats,event_id]
+    )
+    
+    const attandee_id = user.id
+    const status = "confirmed"
     const result = await pool.query(
         `
         INSERT INTO bookings(event_id,attandee_id,tickets_booked,total_price,status)

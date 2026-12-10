@@ -38,7 +38,7 @@ export const auth = (...roles:Role[])=>{
         })
     }
     req.user = decode;
-    // console.log("req user",req);
+    // console.log("req user",req.user);
     next()
 }
 }

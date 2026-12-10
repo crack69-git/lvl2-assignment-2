@@ -18,7 +18,7 @@ const loginUserIntoBD = async(payload:{email:string;password:string})=>{
         throw new Error("Invalid Password")
     }
     const jwtPayload = {
-        id: user.rows[0].initDB,
+        id: user.rows[0].id,
         name: user.rows[0].name,
         email: user.rows[0].email,
         role: user.rows[0].role

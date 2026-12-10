@@ -1,4 +1,5 @@
 import { pool } from "../../db";
+import type { EventParams, UpdateEventPayload } from "../../types/index.type";
 import type { IEvents } from "./organizer.interface";
 
 const createEventIntoDB = async(payload:IEvents)=>{
@@ -19,6 +20,7 @@ const getAllEventFromDB = async()=>{
         SELECT * FROM events;
         `
     )
+
     return result
 }
 const getSingleEventFromDB = async(params:any)=>{
@@ -33,7 +35,7 @@ const getSingleEventFromDB = async(params:any)=>{
     return result
 }
 
-const updateEventIntoDB = async(params:any,payload:any)=>{
+const updateEventIntoDB = async(params:EventParams,payload:UpdateEventPayload)=>{
     const {id} = await params;
     const {title,description,category,date,location,total_seats,available_seats,price}=payload;
     const result = await pool.query(
@@ -47,15 +49,14 @@ const updateEventIntoDB = async(params:any,payload:any)=>{
         location = COALESCE($5,location),
         total_seats= COALESCE($6,total_seats),
         available_seats = COALESCE($7,available_seats),
-        price = COALESCE($8,price)
+        price = COALESCE($8,price),
+        updated_at = CURRENT_TIMESTAMP
         WHERE id=$9 RETURNING *
         `,[title??null,description??null,category??null,date??null,location??null,total_seats??null,available_seats??null,price ??null,id]
     )
     return result;
-
-    
 }
-const deleteEventFromDB = async(params:any,payload:any)=>{
+const deleteEventFromDB = async(params:EventParams)=>{
     const {id} = await params;
     const result = await pool.query(
         `
@@ -63,6 +64,7 @@ const deleteEventFromDB = async(params:any,payload:any)=>{
         WHERE id=$1 RETURNING *
         `,[id]
     )
+    
     return result;
 }
 export const organizerService={

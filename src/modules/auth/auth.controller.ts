@@ -6,6 +6,14 @@ import { userService } from "../users/user.service";
 const loginUser = async (req:Request,res:Response)=>{
     try{
         const result = await authService.loginUserIntoBD(req.body)
+        const {refreshToken} = result
+        res.cookie("refreshToken",refreshToken,{
+            secure: false, //true->production
+            httpOnly:true,
+            sameSite:"lax",
+            path:"/",
+            domain:"localhost" //example.com ->production
+        })
         sendResponse(res,{
             statusCode: 200,
             success:true,

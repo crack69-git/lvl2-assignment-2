@@ -7,7 +7,14 @@ import fs from "fs"
 import { logger } from "./middleware/logger";
 import {  organizerRoute } from "./modules/organizer/organizer.route";
 import { attandeeRoute } from "./modules/attandee/attandee.route";
+import { globalErrorHandler } from "./middleware/globalErrorHandler";
+import cors from "cors"
 const app:Application = express()
+const corsOption = {
+  origin:["http://localhost:3000"],
+  optionsSuccessStatus:200
+}
+app.use(cors(corsOption))
 const port = config.port
 app.use(express.json())
 app.use(express.text())
@@ -28,6 +35,6 @@ app.get('/', (req:Request, res:Response) => {
   res.send('Welcome to EventHive')
 })
 
-
+app.use(globalErrorHandler);
 
 export default app;

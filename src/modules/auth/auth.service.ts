@@ -16,7 +16,7 @@ const loginUserIntoBD = async(payload:{email:string;password:string})=>{
     const matchPassword = await bcrypt.compare(password,user.rows[0].password)
     if(!matchPassword){
         throw new Error("Invalid Password")
-    }
+    }  
     const jwtPayload = {
         id: user.rows[0].id,
         name: user.rows[0].name,
@@ -26,8 +26,11 @@ const loginUserIntoBD = async(payload:{email:string;password:string})=>{
     const accessToken = jwt.sign(jwtPayload,config.jwt_secret,{
         expiresIn:"1d"
     });
+    const refreshToken = jwt.sign(jwtPayload,config.refresh_secret,{
+        expiresIn:"10d"
+    });
     delete user.rows[0].password;
-    return {accessToken,user:user.rows[0]};
+    return {accessToken,refreshToken,user:user.rows[0]};
 }
 
 const SignUpUserIntoBD = async(payload:Iuser)=>{

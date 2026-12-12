@@ -78,10 +78,15 @@ const updateEventIntoDB = async(params:any,payload:UpdateEventPayload)=>{
 }
 const deleteEventFromDB = async(params:any,user:any)=>{
     const {id} = await params;
-    const userCheck = await pool.query(`
-        SELECT * FROM events
-        WHERE id=$1
-        `,[id])
+    const userCheck = await pool.query(
+    `
+  SELECT * FROM events
+  WHERE id = $1
+  `,
+  [id]
+);
+
+console.log(userCheck);
     if(userCheck.rows[0].organizer_id!==user.id){
 
         throw {

@@ -428,10 +428,14 @@ var init_organizer_service = __esm({
     };
     deleteEventFromDB = async (params, user) => {
       const { id } = await params;
-      const userCheck = await pool.query(`
-        SELECT * FROM events
-        WHERE id=$1
-        `, [id]);
+      const userCheck = await pool.query(
+        `
+  SELECT * FROM events
+  WHERE id = $1
+  `,
+        [id]
+      );
+      console.log(userCheck);
       if (userCheck.rows[0].organizer_id !== user.id) {
         throw {
           statusCode: 400,

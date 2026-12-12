@@ -393,6 +393,19 @@ var init_organizer_service = __esm({
     };
     updateEventIntoDB = async (params, payload) => {
       const { id } = await params;
+      const check = await pool.query(
+        `
+        SELECT * FROM events
+        WHERE id=$1
+        `,
+        [id]
+      );
+      if (!check.rowCount) {
+        throw {
+          statusCode: 404,
+          message: "Event Not Found"
+        };
+      }
       const { title, description, category, date, location, total_seats, available_seats, price } = payload;
       const result = await pool.query(
         `
@@ -416,7 +429,7 @@ var init_organizer_service = __esm({
     deleteEventFromDB = async (params, user) => {
       const { id } = await params;
       const userCheck = await pool.query(`
-        SELECT organizer_id FROM events
+        SELECT * FROM events
         WHERE id=$1
         `, [id]);
       if (userCheck.rows[0].organizer_id !== user.id) {

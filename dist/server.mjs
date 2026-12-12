@@ -268,7 +268,7 @@ var init_auth_controller = __esm({
         const result = await authService.loginUserIntoBD(req.body);
         const { refreshToken } = result;
         res.cookie("refreshToken", refreshToken, {
-          secure: true,
+          secure: false,
           //true->production
           httpOnly: true,
           sameSite: "lax",

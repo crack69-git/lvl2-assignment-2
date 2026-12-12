@@ -45,6 +45,18 @@ const getSingleEventFromDB = async(params:any)=>{
 
 const updateEventIntoDB = async(params:any,payload:UpdateEventPayload)=>{
     const {id} = await params;
+    const check = await pool.query(
+        `
+        SELECT * FROM events
+        WHERE id=$1
+        `,[id]
+    )
+    if(!check.rowCount){
+        throw {
+            statusCode: 404,
+            message: "Event Not Found",
+        };
+    }
     const {title,description,category,date,location,total_seats,available_seats,price}=payload;
     const result = await pool.query(
         `

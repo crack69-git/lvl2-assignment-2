@@ -8,7 +8,7 @@ const loginUser = async (req:Request,res:Response)=>{
         const result = await authService.loginUserIntoBD(req.body)
         const {refreshToken} = result
         res.cookie("refreshToken",refreshToken,{
-            secure: false, //true->production
+            secure: true, //true->production
             httpOnly:true,
             sameSite:"lax",
             path:"/",
